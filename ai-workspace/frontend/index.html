@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workspace / Project Engineer</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Fluid Glass Background Orbs -->
+  <div class="ambient-orb orb-purple"></div>
+  <div class="ambient-orb orb-indigo"></div>
+  <div class="ambient-orb orb-cyan"></div>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <i data-lucide="cpu"></i>
+        </div>
+        <div class="brand-text">
+          <h1>AI Workspace</h1>
+          <span class="subtitle">Project & Automation Eng.</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-title">WORKSPACE</div>
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-view="ideas" id="nav-ideas">
+          <i data-lucide="lightbulb"></i>
+          <span>Ideas Inbox</span>
+          <span class="badge" id="ideas-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="my-projects" id="nav-my-projects">
+          <i data-lucide="folder-kanban"></i>
+          <span>My Projects</span>
+        </button>
+        <button class="nav-item" data-view="client-projects" id="nav-client-projects">
+          <i data-lucide="briefcase"></i>
+          <span>Client Projects</span>
+        </button>
+        <button class="nav-item" data-view="tasks" id="nav-tasks">
+          <i data-lucide="check-square"></i>
+          <span>Tasks & Roadmap</span>
+        </button>
+
+        <div class="nav-section-title">COMMERCE & HARDWARE</div>
+        <button class="nav-item" data-view="products" id="nav-products">
+          <i data-lucide="package"></i>
+          <span>Products & BOM</span>
+        </button>
+        <button class="nav-item" data-view="inventory" id="nav-inventory">
+          <i data-lucide="boxes"></i>
+          <span>Inventory Stock</span>
+          <span class="badge badge-alert" id="low-stock-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="finance" id="nav-finance">
+          <i data-lucide="circle-dollar-sign"></i>
+          <span>Sales & Profit</span>
+        </button>
+
+        <div class="nav-section-title">INTELLIGENCE</div>
+        <button class="nav-item" data-view="knowledge" id="nav-knowledge">
+          <i data-lucide="brain"></i>
+          <span>Project Memory</span>
+        </button>
+        <button class="nav-item" data-view="automation" id="nav-automation">
+          <i data-lucide="activity"></i>
+          <span>System & Watcher</span>
+        </button>
+      </nav>
+
+      <!-- System Health Footer -->
+      <div class="system-health-card">
+        <div class="health-header">
+          <span class="pulse-indicator"></span>
+          <span class="health-title">Automation Watchdog</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="label">CPU</span>
+            <span class="val" id="sys-cpu">--%</span>
+          </div>
+          <div class="metric-item">
+            <span class="label">RAM</span>
+            <span class="val" id="sys-ram">--%</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+      
+      <!-- Top Action Bar -->
+      <header class="top-header">
+      <div class="header-left">
+          <!-- Hamburger Menu Button (mobile) -->
+          <button class="hamburger-btn" id="btn-hamburger" aria-label="Open navigation menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <h2 id="view-title">Workspace Overview</h2>
+          <p id="view-subtitle" class="text-muted">Central mission control for your hardware, software, and client projects</p>
+        </div>
+
+        <div class="header-actions">
+          <!-- Quick AI Action Buttons -->
+          <button class="btn btn-secondary quick-ai-btn" id="btn-quick-briefing" title="Generate today's daily briefing">
+            <i data-lucide="sun"></i>
+            <span>Daily Briefing</span>
+          </button>
+          <button class="btn btn-secondary quick-ai-btn" id="btn-quick-next-action" title="AI determines what you should work on next">
+            <i data-lucide="target"></i>
+            <span>Next Action</span>
+          </button>
+          <button class="btn btn-secondary quick-ai-btn" id="btn-quick-stuck" title="Log a blocker and get troubleshooting steps">
+            <i data-lucide="life-buoy"></i>
+            <span>I'm Stuck</span>
+          </button>
+          
+          <button class="btn btn-primary" id="btn-toggle-ai-chat">
+            <i data-lucide="sparkles"></i>
+            <span>AI Assistant</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div class="content-viewport" id="content-viewport">
+        <!-- Dynamic content injected by JavaScript -->
+      </div>
+
+    </main>
+
+    <!-- Slide-over AI Assistant Panel -->
+    <div class="ai-drawer" id="ai-drawer">
+      <div class="ai-drawer-header">
+        <div class="ai-title-wrap">
+          <div class="ai-avatar">
+            <i data-lucide="bot"></i>
+          </div>
+          <div>
+            <h3>AI Project Engineer</h3>
+            <span class="ai-status">Active Tool Calling Engine</span>
+          </div>
+        </div>
+        <button class="btn-icon" id="btn-close-ai-drawer">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="ai-messages" id="ai-messages">
+        <div class="message-bubble assistant">
+          <div class="msg-content">
+            Salam! 👋 Main aapka **AI Workspace & Automation Assistant** hoon. Main aapke projects, tasks, hardware inventory, aur sales ko manage kar sakta hoon.
+            <br><br>
+            Aap mujhse koi bhi task karwa sakte hain ya neeche suggestions click kar sakte hain!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="ai-quick-chips" id="ai-chips">
+        <button class="chip" data-prompt="Give me today's daily briefing">☀️ Daily Briefing</button>
+        <button class="chip" data-prompt="What is my next highest priority action?">🎯 Next Action</button>
+        <button class="chip" data-prompt="Check component inventory and low stock items">📦 Check Stock</button>
+        <button class="chip" data-prompt="Show financial profit and order summary">💰 Profit Summary</button>
+        <button class="chip" data-prompt="Create project for Autonomous Robot with $200 budget">🚀 Create Project</button>
+      </div>
+
+      <!-- AI Chat Input Form -->
+      <form class="ai-input-form" id="ai-chat-form">
+        <input type="text" id="ai-chat-input" placeholder="Ask AI or execute command (e.g. 'What to do next?')..." autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-send">
+          <i data-lucide="send"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Reusable Modal Dialog Container -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Create New</h3>
+        <button class="btn-icon" id="btn-close-modal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic Form Fields -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Scripts -->
+  <script src="/static/js/ai_chat.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
